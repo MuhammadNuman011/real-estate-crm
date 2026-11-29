@@ -22,7 +22,7 @@ const { prepareStoredImage } = require("../helpers/imageFile");
 
 const UPLOAD_DIR = path.join(__dirname, "../uploads/properties");
 const STORED_PREFIX = "/uploads/properties/";
-const MAX_IMAGES = 12;
+const MAX_IMAGES = 15;
 
 function trimmed(value) {
   return typeof value === "string" ? value.trim() : "";
@@ -608,7 +608,8 @@ async function writeProperty(req, res, property) {
   cleanupImages(images.removed);
 
   const company = await companyForBrochure(ownerCompanyId, req.company);
-  const pdfWarning = await refreshBrochure(saved, company, images.paths);
+  const brochureImages = property ? images.paths.slice(1) : images.paths;
+  const pdfWarning = await refreshBrochure(saved, company, brochureImages);
 
   const payload = await withContract(saved, ownerCompanyId);
   if (pdfWarning) payload.pdf_warning = pdfWarning;

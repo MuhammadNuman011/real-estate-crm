@@ -7,7 +7,7 @@ const app = new express();
 const Config = require("./config/config");
 const db = require("./config/db");
 
-app.use(express.json({ limit: "96mb" }));
+app.use(express.json({ limit: "120mb" }));
 const uploadsDir = path.join(__dirname, "uploads");
 app.use("/uploads", express.static(uploadsDir));
 app.use("/api/uploads", express.static(uploadsDir));

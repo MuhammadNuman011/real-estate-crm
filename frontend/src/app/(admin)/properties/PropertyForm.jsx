@@ -178,7 +178,7 @@ function withCurrentPerson(people, currentId) {
   return [{ id: currentId, name: 'Saved record' }, ...people];
 }
 
-const MAX_IMAGES = 12;
+const MAX_IMAGES = 15;
 
 function pictureKey() {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
