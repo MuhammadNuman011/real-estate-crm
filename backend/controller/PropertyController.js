@@ -22,7 +22,7 @@ const { prepareStoredImage } = require("../helpers/imageFile");
 
 const UPLOAD_DIR = path.join(__dirname, "../uploads/properties");
 const STORED_PREFIX = "/uploads/properties/";
-const MAX_IMAGES = 15;
+const MAX_IMAGES = 20;
 
 function trimmed(value) {
   return typeof value === "string" ? value.trim() : "";

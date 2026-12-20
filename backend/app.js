@@ -7,6 +7,10 @@ const app = new express();
 const Config = require("./config/config");
 const db = require("./config/db");
 
+// Twenty 5 MB pictures occupy about 133.3 MB as base64 JSON.
+const propertyJson = express.json({ limit: "134mb" });
+app.post(["/api/properties", "/api/broker/properties"], propertyJson);
+app.patch(["/api/properties/:id", "/api/broker/properties/:id"], propertyJson);
 app.use(express.json({ limit: "120mb" }));
 const uploadsDir = path.join(__dirname, "uploads");
 app.use("/uploads", express.static(uploadsDir));
