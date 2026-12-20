@@ -32,7 +32,7 @@ const useSignIn = () => {
   });
   const redirectUser = () => {
     const redirectLink = searchParams.get('redirectTo');
-    if (redirectLink && redirectLink !== '/' && redirectLink !== '/dashboard/analytics') {
+    if (redirectLink && redirectLink !== '/') {
       navigate(redirectLink);
       return;
     }

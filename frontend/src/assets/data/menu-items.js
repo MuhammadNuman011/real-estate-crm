@@ -3,27 +3,12 @@ export const MENU_ITEMS = [{
   label: 'GENERAL',
   isTitle: true
 }, 
-// {
-//   key: 'dashboards',
-//   icon: 'iconamoon:home-duotone',
-//   label: 'Dashboards',
-//   children: [{
-//     key: 'dashboard-analytics',
-//     label: 'Analytics',
-//     url: '/dashboard/analytics',
-//     parentKey: 'dashboards'
-//   }, {
-//     key: 'dashboard-finance',
-//     label: 'Finance',
-//     url: '/dashboard/finance',
-//     parentKey: 'dashboards'
-//   }, {
-//     key: 'dashboard-sales',
-//     label: 'Sales',
-//     url: '/dashboard/sales',
-//     parentKey: 'dashboards'
-//   }]
-// }, 
+{
+  key: 'dashboard-analytics',
+  icon: 'iconamoon:trend-up-bold',
+  label: 'Analytics',
+  url: '/dashboard/analytics'
+},
 // {
 //   key: 'companies',
 //   icon: 'iconamoon:profile-circle-duotone',
