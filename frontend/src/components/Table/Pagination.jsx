@@ -1,5 +1,4 @@
 import clsx from 'clsx';
-import { useEffect, useState } from 'react';
 import { Col } from 'react-bootstrap';
 import IconifyIcon from '../wrappers/IconifyIcon';
 const getVisiblePages = (totalPages, currentPage) => {
@@ -21,13 +20,10 @@ const Pagination = ({
   totalPages
 }) => {
   const pageSizeList = rowsPerPageList ?? [5, 10, 25, 50, 100];
-  const [visiblePages, setVisiblePages] = useState([1]);
-  useEffect(() => {
-    setVisiblePages(getVisiblePages(totalPages, currentPage));
-  }, [currentPage]);
+  const visiblePages = getVisiblePages(totalPages, currentPage);
   return <div className="align-items-center justify-content-between row g-0 text-center text-sm-start p-3 border-top">
       <div className="col-sm">
-        <div className="d-flex align-items-center gap-2">
+        <div className="d-flex flex-wrap align-items-center gap-2">
           <div className="text-muted text-nowrap">
             Showing <span className="fw-semibold">{currentPage}</span> of <span className="fw-semibold">{totalPages}</span> Pages
           </div>
@@ -46,7 +42,7 @@ const Pagination = ({
       <Col sm="auto" className="mt-3 mt-sm-0">
         <ul className="pagination pagination-rounded m-0">
           <li className="page-item">
-            <button onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()} className={clsx('page-link', {
+            <button aria-label="Previous page" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()} className={clsx('page-link', {
             disabled: !table.getCanPreviousPage()
           })}>
               <IconifyIcon icon="bx:left-arrow-alt" height={18} width={18} />
@@ -60,7 +56,7 @@ const Pagination = ({
               </button>
             </li>)}
           <li className="page-item">
-            <button onClick={() => table.nextPage()} disabled={!table.getCanNextPage()} className={clsx('page-link', {
+            <button aria-label="Next page" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()} className={clsx('page-link', {
             disabled: !table.getCanNextPage()
           })}>
               <IconifyIcon icon="bx:right-arrow-alt" height={18} width={18} />

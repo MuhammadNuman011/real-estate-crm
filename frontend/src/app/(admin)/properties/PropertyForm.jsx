@@ -2,7 +2,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, Button, Card, CardBody, CardTitle, Col, Form, Row, Spinner } from 'react-bootstrap';
 import { useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import * as yup from 'yup';
 import PageBreadcrumb from '@/components/layout/PageBreadcrumb';
 import PageMetaData from '@/components/PageTitle';
@@ -193,6 +193,9 @@ const PropertyForm = ({ mode }) => {
   const navigate = useNavigate();
   const { user } = useAuthContext();
   const isBroker = user?.role === 'broker';
+  const { state } = useLocation();
+  const fromContracts = isEdit && !isBroker && state?.fromContracts;
+  const returnPath = fromContracts ? '/contracts' : '/properties';
   const [featureReady, setFeatureReady] = useState(!isBroker);
   const [canManageProperties, setCanManageProperties] = useState(!isBroker);
   const [loading, setLoading] = useState(false);
@@ -361,6 +364,12 @@ const PropertyForm = ({ mode }) => {
     };
   }, [canManageProperties, featureReady, id, isBroker, isEdit, propertyApi, reset]);
 
+  useEffect(() => {
+    if (fromContracts && !loadingProperty && !peopleLoading) {
+      document.getElementById('rental-contract')?.scrollIntoView({ block: 'center' });
+    }
+  }, [fromContracts, loadingProperty, peopleLoading]);
+
   const handleLocationChange = useCallback((nextLat, nextLng) => {
     setValue('lat', nextLat, { shouldValidate: true, shouldDirty: true });
     setValue('long', nextLng, { shouldValidate: true, shouldDirty: true });
@@ -444,7 +453,7 @@ const PropertyForm = ({ mode }) => {
           variant: 'success'
         });
       }
-      navigate('/properties');
+      navigate(returnPath);
     } catch (e) {
       const data = e.response?.data;
       const fields = data?.fields;
@@ -647,7 +656,7 @@ const PropertyForm = ({ mode }) => {
               </Col>
               <Col xs={12}>
                 <hr className="my-1" />
-                <h6 className="mb-1">Rental contract</h6>
+                <h6 id="rental-contract" className="mb-1">Rental contract</h6>
                 <div className="text-muted small">Broker who rented the property, owner, tenant who took the property, contract dates, and amount are saved on the rental contract. Required when status is rented.</div>
               </Col>
               <Col md={4}>
@@ -712,7 +721,7 @@ const PropertyForm = ({ mode }) => {
                   {loading ? <Spinner animation="border" size="sm" className="me-2" /> : null}
                   {loading ? 'Saving and generating PDF…' : (isEdit ? 'Update property' : 'Add property')}
                 </Button>
-                <Button type="button" variant="light" onClick={() => navigate('/properties')}>
+                <Button type="button" variant="light" onClick={() => navigate(returnPath)}>
                   Cancel
                 </Button>
               </Col>

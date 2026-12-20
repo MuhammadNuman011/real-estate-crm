@@ -37,6 +37,12 @@ export const MENU_ITEMS = [{
   url: '/properties'
 },
 {
+  key: 'contracts',
+  icon: 'iconamoon:file-document-duotone',
+  label: 'Contracts',
+  url: '/contracts'
+},
+{
   key: 'brokers',
   icon: 'iconamoon:badge-duotone',
   label: 'Brokers',

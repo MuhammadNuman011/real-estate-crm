@@ -1,7 +1,7 @@
 const db = require("../config/db");
 const Sequelize = require("sequelize");
 
-module.exports = db.define(
+const PropertyContracts = db.define(
   "PropertyContracts",
   {
     id: {
@@ -57,3 +57,11 @@ module.exports = db.define(
     underscored: true,
   }
 );
+
+// Map the existing keys without changing constraints on legacy databases.
+PropertyContracts.belongsTo(require("./Tenant"), { as: "tenant", foreignKey: "tenant_id", constraints: false });
+PropertyContracts.belongsTo(require("./Owner"), { as: "owner", foreignKey: "owner_id", constraints: false });
+PropertyContracts.belongsTo(require("./Broker"), { as: "broker", foreignKey: "broker_id", constraints: false });
+PropertyContracts.belongsTo(require("./Properties"), { as: "property", foreignKey: "property_id", constraints: false });
+
+module.exports = PropertyContracts;

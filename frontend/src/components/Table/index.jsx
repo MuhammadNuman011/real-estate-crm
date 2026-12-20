@@ -20,9 +20,9 @@ const ReactTable = ({
     ...options,
     data,
     columns,
-    onPaginationChange: setPagination,
+    onPaginationChange: options?.onPaginationChange ?? setPagination,
     state: {
-      pagination
+      pagination: options?.state?.pagination ?? pagination
     },
     getCoreRowModel: getCoreRowModel(),
     ...(showPagination && {

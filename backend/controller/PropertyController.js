@@ -18,6 +18,7 @@ const {
   removeBrochure,
   writePropertyBrochure
 } = require("../services/propertyBrochure");
+const { removeContract } = require("../services/propertyContracts");
 const { prepareStoredImage } = require("../helpers/imageFile");
 
 const UPLOAD_DIR = path.join(__dirname, "../uploads/properties");
@@ -520,6 +521,10 @@ async function partyErrors(contract, ownerCompanyId) {
 }
 
 async function saveContract(propertyId, ownerCompanyId, contract, transaction) {
+  if (!contract) {
+    return removeContract(ownerCompanyId, { property_id: propertyId }, transaction);
+  }
+
   const existing = await PropertyContracts.findOne({
     where: {
       property_id: propertyId,
@@ -527,11 +532,6 @@ async function saveContract(propertyId, ownerCompanyId, contract, transaction) {
     },
     transaction: transaction
   });
-
-  if (!contract) {
-    if (existing) await existing.destroy({ transaction: transaction });
-    return null;
-  }
 
   const values = {
     broker_id: contract.broker_id,
