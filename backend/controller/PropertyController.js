@@ -608,7 +608,7 @@ async function writeProperty(req, res, property) {
   cleanupImages(images.removed);
 
   const company = await companyForBrochure(ownerCompanyId, req.company);
-  const brochureImages = property ? images.paths.slice(1) : images.paths;
+  const brochureImages = images.paths.slice(1);
   const pdfWarning = await refreshBrochure(saved, company, brochureImages);
 
   const payload = await withContract(saved, ownerCompanyId);
